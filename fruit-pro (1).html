@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fruit Pro | Make your day healthy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fff;--cream:#12392a;--mango:#ffb627;--berry:#ff5a6e;--leaf:#1f8a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(160deg,#f1ffd2,#fff0b3 55%,#ffd6c0) fixed;color:var(--cream);font-family:Outfit,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Fraunces,serif}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#fffbe6ea;backdrop-filter:blur(8px)}
+.logo{font-size:1.5rem;color:#e07a00}
+button,.btn{font:600 1rem Outfit,sans-serif;border:0;border-radius:40px;padding:11px 22px;background:var(--mango);color:#10261c;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s}
+button:hover,.btn:hover{transform:translateY(-3px)}
+section{padding:60px 5%;max-width:1200px;margin:auto}
+.hero,.juice{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;margin-bottom:18px}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:20px}
+p{line-height:1.6;opacity:.9;margin-bottom:22px}
+.orbit{position:relative;height:420px;perspective:900px}
+.orbit span{position:absolute;font-size:4rem;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 20px 18px #0007)}
+.orbit img{width:var(--s,110px);display:block}
+@keyframes float{50%{transform:translateY(-28px) rotateY(25deg) rotate(8deg)}}
+.stage{display:flex;justify-content:center;position:relative;height:380px;align-items:flex-end}
+.glass{width:190px;height:290px;position:relative;overflow:hidden;border:4px solid #3b7a5a88;border-top-width:2px;border-radius:10px 10px 46px 46px;background:linear-gradient(90deg,#fff3,#fff0 25%,#fff0 75%,#fff2);box-shadow:0 25px 50px #0008}
+.liquid{position:absolute;bottom:0;left:0;right:0;height:0;background:var(--j,#ff9f1c);transition:height 2.6s ease}
+.liquid:before{content:"";position:absolute;top:-10px;left:-50%;width:200%;height:20px;background:radial-gradient(ellipse at 50% 100%,var(--j,#ff9f1c) 62%,#0000 64%) 0 0/50px 20px;animation:wave 1.2s linear infinite}
+@keyframes wave{to{transform:translateX(50px)}}
+.liquid i{position:absolute;bottom:0;width:8px;height:8px;border-radius:50%;background:#fff8;animation:bub 2.5s linear infinite}
+@keyframes bub{to{bottom:100%;opacity:0}}
+.shine{position:absolute;left:18px;top:12px;bottom:40px;width:14px;border-radius:10px;background:#fffa;z-index:2}
+.stream{position:absolute;top:80px;width:14px;height:0;border-radius:8px;background:var(--j,#ff9f1c);transition:height .4s}
+.pouring .stream{height:285px}
+.flavs{display:flex;flex-wrap:wrap;gap:10px}
+.flavs button,.tabs button{background:#fff;color:var(--cream);box-shadow:0 3px 10px #0002}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tabs button.on{background:var(--mango);color:#10261c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.item{background:#fff;box-shadow:0 8px 22px #0001;border-radius:22px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.item:hover{transform:translateY(-8px);box-shadow:0 20px 35px #0007}
+.pic{height:170px;display:grid;place-items:center;font-size:4rem;position:relative;background:#ffe8a3}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.info{padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-size:1.3rem;font-weight:600;color:var(--leaf)}
+#fab{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--berry);color:#fff;box-shadow:0 10px 25px #0008}
+#cart{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:#fff;color:#12392a;z-index:9;padding:22px;overflow:auto;transform:translateX(105%);transition:transform .35s;visibility:hidden}
+#cart.open{transform:none;visibility:visible}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #0002}
+.line button{padding:3px 11px}
+input,textarea{width:100%;padding:12px;margin-top:10px;border-radius:12px;border:1px solid #0003;font:inherit}
+footer{text-align:center;padding:50px 5% 100px;background:#12392a;color:#fff6e4;margin-top:40px}footer .logo{color:var(--mango);font-size:2rem}footer p{margin:10px 0 22px}.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.soc a{display:inline-flex;gap:8px;align-items:center;padding:11px 20px;border-radius:40px;background:#ffffff1f;color:#fff;text-decoration:none;font-weight:600;transition:transform .2s}.soc a:hover{transform:translateY(-4px)}.soc .ig:hover{background:linear-gradient(45deg,#f9a03c,#e1306c,#833ab4)}.soc .fb:hover{background:#1877f2}.soc .wa:hover{background:#25d366}
+@media(max-width:760px){.hero,.juice{grid-template-columns:1fr}.orbit{height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.fruit{position:absolute;top:0;width:90px;opacity:0;z-index:3;filter:drop-shadow(0 12px 10px #0005)}
+.pouring .fruit{animation:sq 2.6s forwards}
+@keyframes sq{0%{transform:translateY(-70px) scale(.3) rotateY(0);opacity:0}15%{transform:rotateY(180deg);opacity:1}85%{transform:rotate(-18deg) scale(.85);opacity:1}100%{transform:scale(0);opacity:0}}
+#ov{position:fixed;inset:0;background:#12392ad9;display:none;place-items:center;z-index:20}#ov.on{display:grid}
+.box{text-align:center;color:#fff;width:300px}
+#build{display:flex;flex-direction:column-reverse;align-items:center;min-height:250px}
+#build.pile{flex-direction:row;flex-wrap:wrap;align-content:flex-end;justify-content:center}
+.plate{width:300px;height:38px;margin:0 auto;border-radius:50%;background:radial-gradient(#fff,#ddd);box-shadow:0 18px 30px #0006}
+.L{animation:drop .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{from{transform:translateY(-440px);opacity:0}to{transform:none;opacity:1}}
+.bb{width:200px;height:34px;background:#d98a3d;border-radius:8px 8px 28px 28px}
+.pt{width:212px;height:30px;background:#5a2f1c;border-radius:16px}
+.lt{width:224px;height:16px;background:#6bbf59;border-radius:10px;border-bottom:4px dotted #3f9a3a}
+.tm{width:196px;height:14px;background:#e63946;border-radius:8px}
+.ch{width:208px;height:10px;background:#ffc533;border-radius:3px}
+.sb{width:210px;height:26px;background:#f2d9a1;border-radius:9px}
+.bt{width:200px;height:58px;background:radial-gradient(#fff6c8 2px,#0000 3px) 0 0/28px 20px,#e8a14c;border-radius:100px 100px 12px 12px;position:relative}
+.sc{position:absolute;top:12px;left:30px;height:7px;width:0;background:#d62828;border-radius:6px;animation:scw .7s 3.1s forwards}.sc.s2{top:26px;left:50px;animation-delay:3.4s}
+@keyframes scw{to{width:140px}}
+.pc{font-size:3.6rem;filter:drop-shadow(0 6px 6px #0004)}
+.cup{width:110px;height:150px;border:4px solid #fff9;border-top-width:2px;border-radius:8px 8px 26px 26px;overflow:hidden;position:relative;background:#ffffff30}
+.lq{position:absolute;bottom:0;left:0;right:0;height:0;animation:fl 2.4s .5s forwards}@keyframes fl{to{height:86%}}
+
+#build:not(.pile) .L{margin-bottom:-9px}
+.sz{stroke-dasharray:1;stroke-dashoffset:1;animation:szd 1s 3.6s forwards}.sz.m{animation-delay:4.1s}
+@keyframes szd{to{stroke-dashoffset:0}}
+.ovl{position:fixed;inset:0;display:none;z-index:40}.ovl.on{display:block}
+#pin{background:#12392ad9;place-items:center}#pin.on{display:grid}
+#pin>div{background:#fff;padding:26px;border-radius:20px;width:min(320px,90%);text-align:center}
+#adm{background:#f4ffe0;overflow:auto;padding:20px 5%;z-index:30}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.cards div{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 16px #0001}.cards b{display:block;font-size:1.6rem;color:var(--leaf)}
+.panel{background:#fff;border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 6px 16px #0001;overflow-x:auto}
+.br{margin:10px 0}.br i{display:block;height:9px;border-radius:6px;margin-top:4px;background:linear-gradient(90deg,#ffb627,#ff5a6e)}
+.br span{display:flex;justify-content:space-between;gap:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{padding:8px;text-align:left;border-bottom:1px solid #0001;vertical-align:top}
+.dy{display:flex;align-items:flex-end;gap:5px;height:130px}.dy div{flex:1;min-width:14px;background:#1f8a4c;border-radius:5px 5px 0 0;position:relative}
+.dy small{position:absolute;bottom:-18px;left:0;font-size:.6rem;white-space:nowrap}
+#adm select,#adm input{width:auto;margin:4px 4px 4px 0;padding:9px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gBT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd283"/><stop offset=".55" stop-color="#e2902f"/><stop offset="1" stop-color="#bd6a1c"/></linearGradient>
+<linearGradient id="gBB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa650"/><stop offset="1" stop-color="#b3601a"/></linearGradient>
+<linearGradient id="gPat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85492a"/><stop offset=".6" stop-color="#4a2412"/><stop offset="1" stop-color="#2c140a"/></linearGradient>
+<linearGradient id="gLet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6ec75"/><stop offset="1" stop-color="#4aa538"/></linearGradient>
+<radialGradient id="gTom"><stop offset="0" stop-color="#ff7466"/><stop offset="1" stop-color="#cf2a2a"/></radialGradient>
+<linearGradient id="gChe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe056"/><stop offset="1" stop-color="#f2a200"/></linearGradient>
+<filter id="fS" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dy="3" stdDeviation="2" flood-opacity=".4"/></filter>
+<filter id="rough" x="-5%" y="-20%" width="110%" height="150%"><feTurbulence baseFrequency=".05 .25" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feDropShadow dy="3" stdDeviation="2" flood-opacity=".4"/></filter>
+</defs></svg>
+<nav><div class="logo">🍹 Fruit Pro</div><a class="btn" href="#menu">Order now</a></nav>
+
+<section class="hero">
+  <div>
+    <h1>Make your day healthy</h1>
+    <p>Taaze fruit juice, shakes, chai-coffee aur crispy snacks. Sab kuch fresh, aapke order par banta hai.</p>
+    <a class="btn" href="#menu">Menu dekho</a>
+  </div>
+  <div class="orbit" id="orbit"></div>
+</section>
+
+<section class="juice" id="juice">
+  <div class="stage" id="stage">
+    <img class="fruit" id="fruit" alt=""><div class="stream"></div>
+    <div class="glass"><div class="liquid" id="liq"></div><div class="shine"></div></div>
+  </div>
+  <div>
+    <h2>Apna juice bharo</h2>
+    <p id="jname">Flavour chuno aur glass bharte hue dekho.</p>
+    <div class="flavs" id="flavs"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>Hamara menu</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer><div class="logo">🍹 Fruit Pro</div><p>Make your day healthy 🌿</p><div class="soc">
+<a class="ig" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+<a class="fb" href="https://www.facebook.com/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Facebook</a>
+<a class="wa" href="https://wa.me/918744902673" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:8744902673">📞 8744902673</a></div><p style="margin-top:24px;font-size:.85rem;opacity:.6"><a href="#admin" style="color:#fff">🔒 Admin</a></p></footer>
+
+<button id="fab">🛒 Cart (0)</button>
+<aside id="cart">
+  <div class="row"><h2>Aapka order</h2><button id="close">Close</button></div>
+  <div id="lines"></div>
+  <h3 id="total" style="margin:16px 0"></h3>
+  <input id="name" placeholder="Aapka naam">
+  <input id="phone" placeholder="Mobile number" inputmode="numeric">
+  <textarea id="note" placeholder="Address / table number / note"></textarea>
+  <button id="send" style="margin-top:14px;width:100%">WhatsApp par order bhejo</button>
+  <p id="msg" style="margin-top:10px;color:#b3123a"></p>
+</aside>
+
+<div id="ov"><div class="box"><div id="build"></div><div class="plate"></div><h3 id="bt" style="margin-top:18px"></h3></div></div>
+<div id="pin" class="ovl"><div><h3>Admin login</h3><input id="pi" type="password" placeholder="PIN daalo" inputmode="numeric" style="text-align:center"><p id="pe" style="color:#b3123a;min-height:22px"></p><button id="pg">Open</button> <button id="px" style="background:#eee">Cancel</button></div></div>
+<div id="adm" class="ovl"></div>
+<script>
+const SHOP = "918744902673";
+const $ = id => document.getElementById(id);
+
+// 3D icons (Microsoft Fluent Emoji)
+const base = "https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/";
+[["Hot beverage","hot_beverage","☕",35,30,170],["Tropical drink","tropical_drink","🍹",2,5,110],["French fries","french_fries","🍟",70,2,110],
+ ["Dumpling","dumpling","🥟",5,68,105],["Tangerine","tangerine","🍊",74,66,95],["Strawberry","strawberry","🍓",45,76,80]]
+.forEach(([f,n,e,x,y,s],i)=>{
+  $("orbit").insertAdjacentHTML("beforeend",`<span style="left:${x}%;top:${y}%;animation-delay:-${i*.8}s"><img style="--s:${s}px" src="${base}${encodeURIComponent(f)}/3D/${n}_3d.png" alt="${e}"></span>`);
+});
+
+// Juice glass
+const flavs=[["Mango","#ffb627","Mango/3D/mango_3d.png"],["Watermelon","#ef3e5b","Watermelon/3D/watermelon_3d.png"],["Mosami","#ff9f1c","Tangerine/3D/tangerine_3d.png"],["Pineapple","#f4d35e","Pineapple/3D/pineapple_3d.png"],["Cucumber","#7cb518","Cucumber/3D/cucumber_3d.png"],["Vegetable","#f77f00","Carrot/3D/carrot_3d.png"],["Mix Fruit","#9d4edd","Grapes/3D/grapes_3d.png"]];
+let timer;
+function pour(name,color,icon){
+  clearTimeout(timer);
+  const l=$("liq"),st=$("stage");
+  l.style.transition="none";l.style.height="0";l.offsetHeight;l.style.transition="";
+  st.style.setProperty("--j",color);$("fruit").src=base+icon;
+  st.classList.remove("pouring");st.offsetHeight;
+  st.classList.add("pouring");l.style.height="82%";
+  $("jname").textContent=name+" juice bhar raha hai...";
+  timer=setTimeout(()=>{st.classList.remove("pouring");$("jname").textContent=name+" juice taiyaar!"},2700);
+}
+for(let i=0;i<9;i++)$("liq").insertAdjacentHTML("beforeend",`<i style="left:${8+i*10}%;animation-delay:${i*.35}s"></i>`);
+flavs.forEach(([n,c,ic])=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>pour(n,c,ic);$("flavs").appendChild(b)});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){pour(...flavs[0]);o.disconnect()}},{threshold:.4}).observe($("stage"));
+
+// Menu: [category, name, [M or single price, L price], emoji, image id]
+const I={fries:"1573080496219-bb080dd4f877",momo:"1534422298391-e4f8c172dddb",fmomo:"1496116218417-1a781b1c416c",burger:"1568901346375-23c9450c58cd",sand:"1528735602780-2552fd46c7af",chai:"1571934811356-5cc061b6821f",coffee:"1509042239860-f550ce710b93",cold:"1461023058943-07fcbe16d735",oj:"1600271886742-f049cd451bba",wm:"1589733955941-5eeaf752f6dd",shake:"1553530666-ba11a7da3888",choc:"1572490122747-3968b75cc699",lime:"1523371054106-bbf80586c38c",maggi:"1612929633738-8fe44f7ec841",roll:"1606755962773-d324e0a13086",salad:"1512621776951-a57141f2eefd",ice:"1497034825429-c343d7c6a68f",bhel:"1601050690597-df0568f70950",green:"1610970881699-44a5587cabec"};
+const S="Snacks",C="Chai & Coffee",J="Juice",K="Shakes",V="Drinks";
+const menu=[
+[S,"Salted Fries",[70],"🍟",I.fries],[S,"Peri-peri Fries",[80],"🍟",I.fries],[S,"Chilli Potato",[100],"🥔",I.fries],
+[S,"Veg Roll",[80],"🌯",I.roll],[S,"Spring Roll",[70],"🌯",I.roll],
+[S,"Veg Momos (8pc)",[60],"🥟",I.momo],[S,"Paneer Momos (8pc)",[80],"🥟",I.momo],[S,"Veg Fried Momos",[70],"🥟",I.fmomo],[S,"Paneer Fried Momos",[90],"🥟",I.fmomo],
+[S,"Veg Sandwich",[55],"🥪",I.sand],[S,"Paneer Sandwich",[70],"🥪",I.sand],[S,"Corn Sandwich",[75],"🥪",I.sand],
+[S,"Veg Subway",[80],"🥖",I.sand],[S,"Paneer Subway",[90],"🥖",I.sand],
+[S,"Veg Burger",[60],"🍔",I.burger],[S,"Paneer Burger",[70],"🍔",I.burger],
+[S,"Bhel Puri",[60],"🥗",I.bhel],[S,"Plain Maggi",[40],"🍜",I.maggi],[S,"Veg Maggi",[50],"🍜",I.maggi],[S,"Butter Maggi",[60],"🍜",I.maggi],[S,"Cheese Maggi",[80],"🍜",I.maggi],
+[S,"Corn Salad",[60],"🥗",I.salad],[S,"Fruit Salad",[70],"🥗",I.salad],[S,"Vegetable Salad",[70],"🥗",I.salad],
+[C,"Tea",[20],"🍵",I.chai],[C,"Hot Coffee",[30],"☕",I.coffee],[C,"Black Coffee",[25],"☕",I.coffee],
+[J,"Mosami Juice",[60,80],"🍊",I.oj],[J,"Pineapple Juice",[60,80],"🍍",I.oj],[J,"Mix Fruit Juice",[60,80],"🍹",I.oj],[J,"Watermelon Juice",[50,70],"🍉",I.wm],[J,"Cucumber Juice",[50,70],"🥒",I.green],[J,"Vegetable Juice",[60,80],"🥕",I.green],
+[K,"Banana Shake",[60,80],"🍌",I.shake],[K,"Mango Shake",[60,80],"🥭",I.shake],[K,"Papaya Shake",[60,80],"🥤",I.shake],[K,"Strawberry Shake",[60,80],"🍓",I.shake],[K,"Litchi Shake",[60,80],"🥤",I.shake],[K,"Blackcurrent Shake",[60,80],"🫐",I.shake],[K,"Badam Shake",[60,80],"🥜",I.shake],
+[K,"Chocolate Shake",[60,80],"🍫",I.choc],[K,"Oreo Shake",[60,80],"🍪",I.choc],[K,"Kit-kat Shake",[60,80],"🍫",I.choc],[K,"Butterscotch Shake",[60,80],"🥤",I.choc],
+[K,"Cold Coffee",[60,80],"🧋",I.cold],[K,"Vanilla Cold Coffee",[80,100],"🧋",I.cold],[K,"Caramel Cold Coffee",[80,100],"🧋",I.cold],[K,"Ice Cream (1 scoop)",[40],"🍨",I.ice],
+[V,"Lime Soda",[50,70],"🍋",I.lime],[V,"Shikanji",[40,60],"🍋",I.lime],[V,"Lemon Ice Tea",[50,70],"🧊",I.lime],[V,"Sweet Lassi",[50,70],"🥛",I.ice],[V,"Salted Lassi",[50,70],"🥛",I.ice]];
+const cart={};
+const pr=k=>menu[k.split("-")[0]][2][k.split("-")[1]];
+
+function show(cat){
+  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.textContent===cat));
+  $("grid").innerHTML=menu.map((m,i)=>cat!=="All"&&m[0]!==cat?"":`<div class="item"><div class="pic">${m[3]}<img loading="lazy" src="https://images.unsplash.com/photo-${m[4]}?w=600&q=80&auto=format&fit=crop" alt="${m[1]}" onerror="this.remove()"></div><div class="info"><h3>${m[1]}</h3><div class="row" style="gap:8px;flex-wrap:wrap">${m[2].map((p,s)=>`<button onclick="pick(${i},${s})">${m[2].length>1?"ML"[s]+" ":"Add "}₹${p}</button>`).join("")}</div></div></div>`).join("");
+}
+["All",S,C,J,K,V].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>show(c);$("tabs").appendChild(b)});
+
+function add(k,d){
+  cart[k]=(cart[k]||0)+d;
+  if(cart[k]<1)delete cart[k];
+  draw();
+}
+const label=k=>{const m=menu[k.split("-")[0]];return m[1]+(m[2].length>1?" ("+"ML"[k.split("-")[1]]+")":"")};
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+pr(k)*q,0);
+function draw(){
+  $("lines").innerHTML=Object.entries(cart).map(([k,q])=>`<div class="line"><span>${label(k)}<br><b>₹${pr(k)*q}</b></span><span><button onclick="add('${k}',-1)">−</button> ${q} <button onclick="add('${k}',1)">+</button></span></div>`).join("")||"<p>Cart khali hai. Menu se kuch add karo.</p>";
+  $("total").textContent="Total: ₹"+total();
+  $("fab").textContent="🛒 Cart ("+Object.values(cart).reduce((a,b)=>a+b,0)+")";
+}
+$("fab").onclick=()=>$("cart").classList.add("open");
+$("close").onclick=()=>$("cart").classList.remove("open");
+$("send").onclick=()=>{
+  const n=$("name").value.trim(),p=$("phone").value.trim();
+  const err=!total()?"Pehle cart mein item add karo.":!n?"Apna naam likho.":!/^\d{10}$/.test(p)?"10 digit ka mobile number likho.":"";
+  $("msg").textContent=err;
+  if(err)return;
+  const items=Object.entries(cart).map(([k,q])=>`${q} x ${label(k)} = ₹${pr(k)*q}`).join("\n");
+  const text=`Fruit Pro order\n${items}\nTotal: ₹${total()}\nNaam: ${n}\nMobile: ${p}\n${$("note").value}`;
+  rec(n,p);window.open(`https://wa.me/${SHOP}?text=${encodeURIComponent(text)}`,"_blank");
+  Object.keys(cart).forEach(k=>delete cart[k]);draw();$("cart").classList.remove("open");
+};
+const COL=[[/Mango|Papaya|Mosami|Pineapple|Lassi|Mix/,"#ffb627"],[/Water|Strawberry|Litchi|Blackcurr|Vegetable/,"#ef476f"],[/Banana|Butterscotch|Vanilla/,"#ffe08a"],[/Choc|Oreo|Kit|Coffee|Tea|Badam/,"#8a5a3b"],[/Cucumber|Lime|Shikanji|Soda/,"#9be564"]];
+const SV={
+bb:'<svg width="230" height="48" viewBox="0 0 230 48"><path d="M6 4h218c5 0 5 6 3 14-5 20-26 28-52 28H55C29 46 8 38 4 18 2 10 2 4 6 4z" fill="url(#gBB)" filter="url(#fS)"/></svg>',
+pt:'<svg width="240" height="44" viewBox="0 0 240 44"><rect x="8" y="7" width="224" height="30" rx="15" fill="url(#gPat)" filter="url(#rough)"/><path d="M44 12l12 20M96 12l12 20M148 12l12 20M200 12l12 20" stroke="#26110a" stroke-width="3" opacity=".55"/></svg>',
+lt:'<svg width="250" height="34" viewBox="0 0 250 34"><path d="M2 12C16-2 26 20 42 10S68-2 84 10 110 22 126 10 152-2 168 10 194 22 210 10 236-2 248 12V20C234 32 224 12 208 22S182 32 166 22 140 12 124 22 98 32 82 22 56 12 40 22 14 32 2 20Z" fill="url(#gLet)" filter="url(#fS)"/></svg>',
+tm:'<svg width="230" height="26" viewBox="0 0 230 26"><g filter="url(#fS)"><ellipse cx="62" cy="12" rx="50" ry="9" fill="url(#gTom)"/><ellipse cx="168" cy="12" rx="50" ry="9" fill="url(#gTom)"/></g><g fill="#ff9d8d" opacity=".6"><ellipse cx="62" cy="11" rx="40" ry="5"/><ellipse cx="168" cy="11" rx="40" ry="5"/></g><g fill="#ffe7a0"><circle cx="50" cy="11" r="1.7"/><circle cx="63" cy="12" r="1.7"/><circle cx="76" cy="11" r="1.7"/><circle cx="156" cy="11" r="1.7"/><circle cx="169" cy="12" r="1.7"/><circle cx="182" cy="11" r="1.7"/></g></svg>',
+ch:'<svg width="240" height="24" viewBox="0 0 240 24"><path d="M6 3h228l-4 6h-46l-10 13-10-13H6z" fill="url(#gChe)" filter="url(#fS)"/></svg>',
+sb:'<svg width="220" height="30" viewBox="0 0 220 30"><rect x="4" y="3" width="212" height="24" rx="10" fill="#c98a3c" filter="url(#fS)"/><rect x="9" y="7" width="202" height="16" rx="7" fill="#f7e2ad"/></svg>',
+bt:'<svg width="230" height="88" viewBox="0 0 230 88"><path d="M6 84C6 26 58 4 115 4s109 22 109 80c0 2-2 2-4 2H10c-2 0-4 0-4-2z" fill="url(#gBT)" filter="url(#fS)"/><ellipse cx="80" cy="32" rx="42" ry="10" fill="#fff" opacity=".22" transform="rotate(-18 80 32)"/><g fill="#fff1c4"><ellipse cx="72" cy="26" rx="4" ry="2" transform="rotate(30 72 26)"/><ellipse cx="102" cy="15" rx="4" ry="2" transform="rotate(-20 102 15)"/><ellipse cx="132" cy="20" rx="4" ry="2" transform="rotate(50 132 20)"/><ellipse cx="164" cy="30" rx="4" ry="2" transform="rotate(-40 164 30)"/><ellipse cx="92" cy="46" rx="4" ry="2" transform="rotate(10 92 46)"/><ellipse cx="124" cy="42" rx="4" ry="2" transform="rotate(70 124 42)"/><ellipse cx="156" cy="52" rx="4" ry="2" transform="rotate(-10 156 52)"/><ellipse cx="190" cy="50" rx="4" ry="2" transform="rotate(35 190 50)"/><ellipse cx="58" cy="54" rx="4" ry="2" transform="rotate(-30 58 54)"/></g><path class="sz" pathLength="1" d="M34 40c26-14 46 12 76-2s46 12 76-2" stroke="#d62828" stroke-width="7" fill="none" stroke-linecap="round"/><path class="sz m" pathLength="1" d="M44 58c24-10 42 8 70-2s40 8 66-2" stroke="#f4c20d" stroke-width="6" fill="none" stroke-linecap="round"/></svg>'};
+let busy=0;
+function pick(i,s){
+  if(busy)return;busy=1;
+  const m=menu[i],n=m[1],L=(c,d,x="")=>`<div class="L ${c}" style="animation-delay:${d}s">${x}</div>`;
+  let h="",t=3.4,k="stack";
+  if(/Burger/.test(n)){h=L("",0,SV.bb)+L("",.7,SV.pt)+L("",1.3,SV.lt)+L("",1.9,SV.tm)+L("",2.4,SV.ch)+L("",2.9,SV.bt);t=5.4}
+  else if(/Sandwich|Subway/.test(n))h=L("",0,SV.sb)+L("",.7,SV.ch)+L("",1.3,SV.lt)+L("",1.8,SV.tm)+L("",2.4,SV.sb);
+  else if(m[0]!==S&&!/Ice Cream/.test(n)){const c=(COL.find(x=>x[0].test(n))||[0,"#ffb627"])[1];h=L("cup",0,`<div class="lq" style="background:${c}"></div>`);t=3.3}
+  else{k="pile";const e=/Momos/.test(n)?["🥟",6]:/Fries|Potato/.test(n)?["🍟",5]:[m[3],1];h=Array.from({length:e[1]},(_,j)=>`<span class="L pc" style="animation-delay:${j*.45}s">${e[0]}</span>`).join("");t=e[1]*.45+1.3}
+  $("build").className=k;$("build").innerHTML=h;
+  $("bt").textContent=n+" taiyaar ho raha hai...";$("ov").classList.add("on");
+  setTimeout(()=>{add(i+"-"+s,1);$("bt").textContent="Cart mein add ho gaya ✅";setTimeout(()=>{$("ov").classList.remove("on");busy=0},900)},t*1000);
+}
+
+const PIN="12345",COST={"Snacks":.45,"Chai & Coffee":.3,"Juice":.5,"Shakes":.5,"Drinks":.4};
+const DB={get(){try{return JSON.parse(localStorage.getItem("fp_orders"))||[]}catch(e){return[]}},set(a){try{localStorage.setItem("fp_orders",JSON.stringify(a))}catch(e){}}};
+const line=(k,q)=>{const m=menu[k.split("-")[0]];return{n:m[1],c:m[0],z:m[2].length>1?"ML"[k.split("-")[1]]:"",q,p:pr(k)}};
+function rec(name,phone){const a=DB.get();a.push({t:Date.now(),name,phone,items:Object.entries(cart).map(([k,q])=>line(k,q))});DB.set(a)}
+let rg="Aaj";
+const D1=864e5,fm=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const d0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const inR=t=>rg==="Aaj"?t>=d0():rg==="Hafta"?t>=d0()-6*D1:rg==="Mahina"?t>=d0()-29*D1:true;
+function adm(){
+  const os=DB.get().filter(o=>inR(o.t)).sort((a,b)=>b.t-a.t);
+  let tot=0,pro=0,it={},ct={},dy={};
+  os.forEach(o=>{let ot=0;o.items.forEach(i=>{const v=i.p*i.q;ot+=v;pro+=v*(1-(COST[i.c]||.45));const x=it[i.n]=it[i.n]||{v:0,q:0};x.v+=v;x.q+=i.q;ct[i.c]=(ct[i.c]||0)+v});o.v=ot;tot+=ot;const k=new Date(o.t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});dy[k]=(dy[k]||0)+ot});
+  const bars=Object.entries(it).sort((a,b)=>b[1].v-a[1].v).map(([n,x])=>`<div class="br"><span><b>${n}</b><span>${fm(x.v)} · ${x.q} pcs</span></span><i style="width:${x.v/tot*100}%"></i></div>`).join("")||"<p>Is period mein koi sale nahi.</p>";
+  const dk=Object.entries(dy).reverse(),mx=Math.max(1,...dk.map(x=>x[1]));
+  const opts=menu.flatMap((m,i)=>m[2].map((p,s)=>`<option value="${i}-${s}">${m[1]}${m[2].length>1?" "+"ML"[s]:""} ₹${p}</option>`)).join("");
+  $("adm").innerHTML=`<div class="row"><h2>🍹 Fruit Pro Admin</h2><button onclick="$('adm').classList.remove('on')">Logout</button></div>
+  <div class="tabs">${["Aaj","Hafta","Mahina","Sab"].map(r=>`<button class="${r===rg?"on":""}" onclick="rg='${r}';adm()">${r}</button>`).join("")}</div>
+  <div class="cards"><div>Total sale<b>${fm(tot)}</b></div><div>Profit (estimate)<b>${fm(pro)}</b></div><div>Orders<b>${os.length}</b></div><div>Avg order<b>${fm(os.length?tot/os.length:0)}</b></div></div>
+  <div class="panel"><h3>Kya kya bika</h3>${bars}<p style="margin-top:10px;font-size:.85rem">Category: ${Object.entries(ct).map(([c,v])=>c+" "+fm(v)).join(" | ")||"-"}</p></div>
+  ${rg!=="Aaj"&&dk.length?`<div class="panel"><h3>Din ke hisaab se</h3><div class="dy" style="margin-bottom:22px">${dk.map(([d,v])=>`<div title="${fm(v)}" style="height:${v/mx*100}%"><small>${d}</small></div>`).join("")}</div></div>`:""}
+  <div class="panel"><h3>Kisne kya kharida</h3><table><tr><th>Time</th><th>Naam / Mobile</th><th>Items</th><th>Total</th></tr>${os.slice(0,100).map(o=>`<tr><td>${new Date(o.t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</td><td>${o.name}<br>${o.phone||""}</td><td>${o.items.map(i=>i.q+" x "+i.n+(i.z?" ("+i.z+")":"")).join(", ")}</td><td><b>${fm(o.v)}</b></td></tr>`).join("")||"<tr><td colspan=4>Koi order nahi.</td></tr>"}</table></div>
+  <div class="panel"><h3>Counter sale add karo</h3><input id="mn" placeholder="Customer naam"><select id="ms">${opts}</select><input id="mq" type="number" min="1" value="1" style="width:70px"><button onclick="msale()">Add sale</button>
+  <p style="margin:12px 0 0;font-size:.85rem">Profit = sale minus andaza cost (code mein COST se badlo). Data isi browser mein save hota hai.</p>
+  <button onclick="demo()" style="background:#eee;margin-top:10px">Demo data</button> <button onclick="if(confirm('Sara data delete?')){DB.set([]);adm()}" style="background:#eee">Sara data delete</button></div>`;
+}
+function msale(){const q=+$("mq").value||1,a=DB.get();a.push({t:Date.now(),name:$("mn").value.trim()||"Counter sale",phone:"",items:[line($("ms").value,q)]});DB.set(a);adm()}
+function demo(){const a=DB.get(),N=["Rahul","Priya","Amit","Sneha","Vikas","Pooja","Karan","Neha"];for(let j=0;j<45;j++){const n=1+Math.floor(Math.random()*3);a.push({t:Date.now()-Math.random()*29*D1,name:N[j%8],phone:"98"+Math.floor(1e8*Math.random()),items:Array.from({length:n},()=>{const i=Math.floor(Math.random()*menu.length);return line(i+"-"+Math.floor(Math.random()*menu[i][2].length),1+Math.floor(Math.random()*2))})})}DB.set(a);adm()}
+function chk(){if(location.hash==="#admin"){$("pin").classList.add("on");$("pi").value="";$("pe").textContent="";$("pi").focus();history.replaceState(null,"",location.pathname)}}
+$("pg").onclick=()=>{if($("pi").value===PIN){$("pin").classList.remove("on");rg="Aaj";$("adm").classList.add("on");adm()}else $("pe").textContent="Galat PIN"};
+$("pi").onkeydown=e=>{if(e.key==="Enter")$("pg").onclick()};
+$("px").onclick=()=>$("pin").classList.remove("on");
+addEventListener("hashchange",chk);chk();
+show("All");draw();
+</script>
+</body>
+</html>
